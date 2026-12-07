@@ -1,1 +1,18 @@
-{"matches": []}
+{
+  "matches": [
+    {
+      "id": 1570481,
+      "label": "Sevilla vs Malaga",
+      "league": 140,
+      "league_name": "La Liga",
+      "kickoff": "2026-12-07T20:00:00+00:00"
+    },
+    {
+      "id": 1550219,
+      "label": "Fiorentina vs Cagliari",
+      "league": 135,
+      "league_name": "Serie A",
+      "kickoff": "2026-12-07T19:45:00+00:00"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+name: Tick
+
+on:
+  schedule:
+    - cron: "*/5 11-22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: match-radar-data
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Poll picked matches
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m src.tick
+      - name: Save data
+        run: |
+          git config user.name "match-radar"
+          git config user.email "match-radar@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "tick $(date -u +%H:%M)"
+          git pull --rebase -q
+          git push

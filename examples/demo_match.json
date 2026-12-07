@@ -1,0 +1,312 @@
+{
+  "label": "Demo FC vs Sample United",
+  "league": 140,
+  "snapshots": [
+    {
+      "minute": 5,
+      "home": {
+        "goals": 0,
+        "sot": 0,
+        "shots": 0,
+        "corners": 0,
+        "fouls": 1
+      },
+      "away": {
+        "goals": 0,
+        "sot": 0,
+        "shots": 0,
+        "corners": 1,
+        "fouls": 0
+      }
+    },
+    {
+      "minute": 10,
+      "home": {
+        "goals": 0,
+        "sot": 1,
+        "shots": 1,
+        "corners": 0,
+        "fouls": 1
+      },
+      "away": {
+        "goals": 0,
+        "sot": 1,
+        "shots": 1,
+        "corners": 1,
+        "fouls": 1
+      }
+    },
+    {
+      "minute": 15,
+      "home": {
+        "goals": 0,
+        "sot": 1,
+        "shots": 1,
+        "corners": 0,
+        "fouls": 4
+      },
+      "away": {
+        "goals": 0,
+        "sot": 2,
+        "shots": 2,
+        "corners": 1,
+        "fouls": 1
+      }
+    },
+    {
+      "minute": 20,
+      "home": {
+        "goals": 0,
+        "sot": 1,
+        "shots": 1,
+        "corners": 0,
+        "fouls": 4
+      },
+      "away": {
+        "goals": 0,
+        "sot": 2,
+        "shots": 2,
+        "corners": 1,
+        "fouls": 2
+      }
+    },
+    {
+      "minute": 25,
+      "home": {
+        "goals": 0,
+        "sot": 1,
+        "shots": 5,
+        "corners": 2,
+        "fouls": 5
+      },
+      "away": {
+        "goals": 0,
+        "sot": 2,
+        "shots": 2,
+        "corners": 1,
+        "fouls": 2
+      }
+    },
+    {
+      "minute": 30,
+      "home": {
+        "goals": 0,
+        "sot": 2,
+        "shots": 7,
+        "corners": 2,
+        "fouls": 5
+      },
+      "away": {
+        "goals": 0,
+        "sot": 2,
+        "shots": 3,
+        "corners": 1,
+        "fouls": 3
+      }
+    },
+    {
+      "minute": 35,
+      "home": {
+        "goals": 1,
+        "sot": 3,
+        "shots": 9,
+        "corners": 2,
+        "fouls": 6
+      },
+      "away": {
+        "goals": 0,
+        "sot": 2,
+        "shots": 3,
+        "corners": 1,
+        "fouls": 3
+      }
+    },
+    {
+      "minute": 40,
+      "home": {
+        "goals": 1,
+        "sot": 4,
+        "shots": 10,
+        "corners": 2,
+        "fouls": 6
+      },
+      "away": {
+        "goals": 0,
+        "sot": 2,
+        "shots": 4,
+        "corners": 2,
+        "fouls": 3
+      }
+    },
+    {
+      "minute": 45,
+      "home": {
+        "goals": 1,
+        "sot": 4,
+        "shots": 11,
+        "corners": 3,
+        "fouls": 6
+      },
+      "away": {
+        "goals": 0,
+        "sot": 2,
+        "shots": 4,
+        "corners": 2,
+        "fouls": 3
+      }
+    },
+    {
+      "minute": 50,
+      "home": {
+        "goals": 1,
+        "sot": 4,
+        "shots": 12,
+        "corners": 3,
+        "fouls": 6
+      },
+      "away": {
+        "goals": 0,
+        "sot": 3,
+        "shots": 5,
+        "corners": 2,
+        "fouls": 3
+      }
+    },
+    {
+      "minute": 55,
+      "home": {
+        "goals": 1,
+        "sot": 4,
+        "shots": 13,
+        "corners": 3,
+        "fouls": 6
+      },
+      "away": {
+        "goals": 0,
+        "sot": 3,
+        "shots": 5,
+        "corners": 2,
+        "fouls": 4
+      }
+    },
+    {
+      "minute": 60,
+      "home": {
+        "goals": 2,
+        "sot": 6,
+        "shots": 15,
+        "corners": 3,
+        "fouls": 6
+      },
+      "away": {
+        "goals": 0,
+        "sot": 4,
+        "shots": 6,
+        "corners": 2,
+        "fouls": 4
+      }
+    },
+    {
+      "minute": 65,
+      "home": {
+        "goals": 2,
+        "sot": 6,
+        "shots": 17,
+        "corners": 5,
+        "fouls": 6
+      },
+      "away": {
+        "goals": 0,
+        "sot": 4,
+        "shots": 6,
+        "corners": 4,
+        "fouls": 4
+      }
+    },
+    {
+      "minute": 70,
+      "home": {
+        "goals": 2,
+        "sot": 6,
+        "shots": 21,
+        "corners": 6,
+        "fouls": 6
+      },
+      "away": {
+        "goals": 0,
+        "sot": 5,
+        "shots": 8,
+        "corners": 4,
+        "fouls": 7
+      }
+    },
+    {
+      "minute": 75,
+      "home": {
+        "goals": 3,
+        "sot": 7,
+        "shots": 24,
+        "corners": 6,
+        "fouls": 6
+      },
+      "away": {
+        "goals": 0,
+        "sot": 5,
+        "shots": 8,
+        "corners": 5,
+        "fouls": 8
+      }
+    },
+    {
+      "minute": 80,
+      "home": {
+        "goals": 3,
+        "sot": 7,
+        "shots": 27,
+        "corners": 6,
+        "fouls": 6
+      },
+      "away": {
+        "goals": 0,
+        "sot": 5,
+        "shots": 8,
+        "corners": 5,
+        "fouls": 8
+      }
+    },
+    {
+      "minute": 85,
+      "home": {
+        "goals": 3,
+        "sot": 7,
+        "shots": 29,
+        "corners": 7,
+        "fouls": 7
+      },
+      "away": {
+        "goals": 0,
+        "sot": 5,
+        "shots": 8,
+        "corners": 6,
+        "fouls": 11
+      }
+    },
+    {
+      "minute": 90,
+      "home": {
+        "goals": 3,
+        "sot": 7,
+        "shots": 29,
+        "corners": 8,
+        "fouls": 7
+      },
+      "away": {
+        "goals": 0,
+        "sot": 5,
+        "shots": 8,
+        "corners": 6,
+        "fouls": 11
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+name: Pick matches
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Fixture IDs to monitor, space separated. 'clear' empties the list, '-123' removes one. Blank = just refresh data/today.md"
+        required: false
+        default: ""
+      date:
+        description: "YYYY-MM-DD (blank = today in your timezone)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: match-radar-data
+  cancel-in-progress: false
+
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Update picks
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          IDS: ${{ inputs.ids }}
+          DATE: ${{ inputs.date }}
+        run: python -m src.picker --ids "$IDS" --date "$DATE"
+      - name: Save data
+        run: |
+          git config user.name "match-radar"
+          git config user.email "match-radar@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "picks update"
+          git pull --rebase -q
+          git push

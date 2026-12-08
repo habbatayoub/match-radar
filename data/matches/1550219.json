@@ -1,0 +1,16 @@
+{
+  "id": 1550219,
+  "label": "Fiorentina vs Cagliari",
+  "league": 135,
+  "league_name": "Serie A",
+  "kickoff": "2026-12-07T19:45:00+00:00",
+  "done": true,
+  "snapshots": [],
+  "series": [],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

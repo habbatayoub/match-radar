@@ -30,7 +30,7 @@ jobs:
           python-version: "3.12"
       - name: Update picks
         env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          SPORTDB_API_KEY: ${{ secrets.SPORTDB_API_KEY }}
           IDS: ${{ inputs.ids }}
           DATE: ${{ inputs.date }}
         run: python -m src.picker --ids "$IDS" --date "$DATE"

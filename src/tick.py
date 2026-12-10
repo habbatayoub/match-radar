@@ -1,67 +1,110 @@
-"""One poll. Run every 5 minutes by GitHub Actions."""
+"""One poll. Run every 5 minutes by GitHub Actions.
+
+Per tick: ONE call for the day's live list (scores + status of every match),
+plus ONE stats call per picked match that is in play.
+"""
+import re
 from datetime import timedelta
 
-from . import api, heat, notify
+from . import api, espn, heat, notify
 from .common import (DAY_STATE, MATCHES, PICKS, load_json, load_settings,
                      parse_dt, save_json, utcnow)
 
-LIVE = {"1H", "2H", "ET"}
-FINISHED = {"FT", "AET", "PEN", "PST", "CANC", "ABD", "AWD", "WO"}
+LIVE_PATH = "/api/flashscore/football/live"
+STATS_PATH = "/api/flashscore/match/{id}/stats"
+
+# stat name in the API -> key in our snapshots
+WANTED = {
+    "Expected goals (xG)": "xg",
+    "Total shots": "shots",
+    "Shots on target": "sot",
+    "Corner kicks": "corners",
+    "Fouls": "fouls",
+    "Big chances": "big",
+    "Touches in opposition box": "box",
+}
 
 
 def num(v):
-    if v is None:
-        return 0
-    if isinstance(v, (int, float)):
-        return v
-    try:
-        return float(str(v).strip().rstrip("%"))
-    except ValueError:
-        return 0
+    m = re.match(r"\s*(-?\d+(?:\.\d+)?)", str(v)) if v is not None else None
+    return float(m.group(1)) if m else 0.0
 
 
-def side(goals, stat_blocks, team_id):
-    stats = {}
-    for b in stat_blocks:
-        if b["team"]["id"] == team_id:
-            stats = {s["type"]: s["value"] for s in b["statistics"]}
-    return {
-        "goals": int(goals or 0),
-        "sot": int(num(stats.get("Shots on Goal"))),
-        "shots": int(num(stats.get("Total Shots"))),
-        "corners": int(num(stats.get("Corner Kicks"))),
-        "fouls": int(num(stats.get("Fouls"))),
-    }
+def parse_stats(resp):
+    """-> (home dict, away dict) from the 'Match' block. Names repeat, first one wins."""
+    home = {k: 0 for k in WANTED.values()}
+    away = dict(home)
+    block = next((b for b in resp if b.get("period") == "Match"), resp[0] if resp else None)
+    seen = set()
+    for s in (block or {}).get("stats", []):
+        key = WANTED.get(s.get("statName"))
+        if key is None or key in seen:
+            continue
+        seen.add(key)
+        home[key] = num(s.get("homeValue"))
+        away[key] = num(s.get("awayValue"))
+    for d in (home, away):
+        for k in d:
+            d[k] = round(d[k], 2) if k == "xg" else int(d[k])
+    return home, away
 
 
-def build_snapshot(fx, last_minute):
-    blocks = fx.get("statistics") or []
-    if not blocks:  # fallback if the multi-fixture call carries no statistics
-        print(f"[warn] no statistics in fixtures?ids for {fx['fixture']['id']}, using fixtures/statistics")
-        blocks = api.get("fixtures/statistics", {"fixture": fx["fixture"]["id"]})
-    seen = sorted({s["type"] for b in blocks for s in b["statistics"]})
-    print(f"[info] stat types available: {seen}")
-    elapsed = fx["fixture"]["status"].get("elapsed") or 0
-    return {
-        "minute": max(elapsed, last_minute),
-        "status": fx["fixture"]["status"]["short"],
-        "at": utcnow().isoformat(timespec="seconds"),
-        "home": side(fx["goals"]["home"], blocks, fx["teams"]["home"]["id"]),
-        "away": side(fx["goals"]["away"], blocks, fx["teams"]["away"]["id"]),
-    }
+def estimate_minute(entry, kickoff, now):
+    """The details endpoint has no minute, so use gameTime if present, else the clock."""
+    m = re.match(r"\s*(\d+)", str(entry.get("gameTime", "")))
+    if m and int(m.group(1)) > 0:
+        return int(m.group(1))
+    e = (now - kickoff).total_seconds() / 60
+    if e <= 45:
+        minute = e
+    elif e <= 60:   # half-time window
+        minute = 45
+    else:
+        minute = e - 15
+    return int(max(0, min(minute, 120)))
+
+
+def stage_kind(entry):
+    """'scheduled' | 'live' | 'break' | 'finished'"""
+    t = str(entry.get("eventStageTypeId", ""))
+    name = str(entry.get("eventStage", "")).upper()
+    if t == "3":
+        return "finished"
+    if t == "2":
+        return "break" if ("HALF" in name or "BREAK" in name or "PAUSE" in name) else "live"
+    return "scheduled"
+
+
+def build_snapshot(match_id, entry, st, kickoff, now, info):
+    stats = api.get(STATS_PATH.format(id=match_id))
+    home, away = parse_stats(stats)
+    hs, as_ = entry.get("homeScore"), entry.get("awayScore")
+    if not hs and not as_ and info:  # no SportDB score: use ESPN's
+        hs, as_ = info.get("home_score"), info.get("away_score")
+    home["goals"] = int(num(hs))
+    away["goals"] = int(num(as_))
+    if info and info.get("minute") is not None and info["state"] == "in":
+        minute = info["minute"]
+        source = "espn"
+    else:
+        minute = estimate_minute(entry, kickoff, now)
+        source = "clock"
+    last = st["snapshots"][-1]["minute"] if st["snapshots"] else 0
+    return {"minute": max(minute, last), "minute_source": source,
+            "stage": entry.get("eventStage") or (info or {}).get("stage"),
+            "at": now.isoformat(timespec="seconds"),
+            "home": home, "away": away}
 
 
 def message(st, snap, ev, cfg):
     r = heat.recent(st["snapshots"], cfg["recent_window_minutes"])
     h, a = r["home"], r["away"]
-    if ev["state"] == "hot":
-        head = "🔥 Heating up, tune in"
-    else:
-        head = "🌤 Warming up, keep an eye on it"
+    head = "🔥 Heating up, tune in" if ev["state"] == "hot" else "🌤 Warming up, keep an eye on it"
     return (f"{head}\n{st['label']}  {snap['home']['goals']}-{snap['away']['goals']}  ({snap['minute']}')\n"
             f"{st.get('league_name', '')}\n"
             f"Last {cfg['recent_window_minutes']} min: shots {h['shots']}-{a['shots']}, "
-            f"on target {h['sot']}-{a['sot']}, corners {h['corners']}-{a['corners']}\n"
+            f"on target {h['sot']}-{a['sot']}, corners {h['corners']}-{a['corners']}, "
+            f"xG {h['xg']:.2f}-{a['xg']:.2f}\n"
             f"Heat {ev['heat']:.1f} (trend {ev['trend']:+.1f})")
 
 
@@ -88,8 +131,19 @@ def maybe_alert(st, snap, ev, cfg, day):
 def new_state(m):
     return {"id": m["id"], "label": m["label"], "league": m.get("league"),
             "league_name": m.get("league_name", ""), "kickoff": m["kickoff"],
+            "home": m.get("home"), "away": m.get("away"), "espn": m.get("espn"),
             "done": False, "snapshots": [], "series": [], "alerts": [],
             "last_rank": 0, "last_alert": {"rank": 0, "at": None}}
+
+
+def espn_info(m, st, ko, cfg, cache):
+    slug = m.get("espn")
+    if not (cfg.get("use_espn") and slug):
+        return None
+    home, away = m.get("home"), m.get("away")
+    if not (home and away):
+        home, _, away = st["label"].partition(" vs ")
+    return espn.lookup(slug, home, away, ko, cache)
 
 
 def main():
@@ -102,44 +156,61 @@ def main():
         path = MATCHES / f"{m['id']}.json"
         st = load_json(path) or new_state(m)
         ko = parse_dt(m["kickoff"])
-        if st["done"] or now < ko:
+        if st["done"] or now < ko + timedelta(minutes=cfg["start_after_minutes"]):
             continue
         if now > ko + timedelta(hours=cfg["max_match_hours"]):
             st["done"] = True
             save_json(path, st)
             continue
-        active.append((m, st, path))
+        active.append((m, st, path, ko))
 
     if not active:
-        print("No picked match is live right now. Nothing to do.")
+        print("No picked match to poll right now. Nothing to do.")
         return
 
-    ids = "-".join(str(m["id"]) for m, _, _ in active)
-    by_id = {fx["fixture"]["id"]: fx for fx in api.get("fixtures", {"ids": ids})}
+    # 1) free check with ESPN: skip half-time / not-started matches, finish ended ones
+    cache, todo = {}, []
+    for m, st, path, ko in active:
+        info = espn_info(m, st, ko, cfg, cache)
+        if info and info["state"] == "post":
+            st["done"] = True
+            save_json(path, st)
+            print(f"[{st['label']}] finished (ESPN)")
+        elif info and (info["state"] == "break" or (info["state"] == "pre" and now - ko < timedelta(minutes=30))):
+            print(f"[{st['label']}] {info['state']} (ESPN), skipping SportDB")
+        else:
+            todo.append((m, st, path, ko, info))
+    if not todo:
+        print("Nothing in play right now.")
+        return
+
+    # 2) SportDB: one live list for everything, then stats per match in play
+    live = api.get(LIVE_PATH)
+    by_id = {e["eventId"]: e for e in live}
 
     day = load_json(DAY_STATE, {}) or {}
     today = now.date().isoformat()
     if day.get("date") != today:
         day = {"date": today, "alerts": 0}
 
-    for m, st, path in active:
-        fx = by_id.get(m["id"])
-        if not fx:
-            print(f"[warn] fixture {m['id']} missing from API response")
-            continue
-        status = fx["fixture"]["status"]["short"]
-        if status in FINISHED:
+    for m, st, path, ko, info in todo:
+        entry = by_id.get(m["id"], {})
+        kind = stage_kind(entry) if entry else "scheduled"
+        if info and info["state"] == "in" and kind == "scheduled":
+            kind = "live"  # ESPN says it is on, SportDB's list lags behind
+        if kind == "finished":
             st["done"] = True
-        elif status in LIVE:  # skips NS and half-time
-            last_min = st["snapshots"][-1]["minute"] if st["snapshots"] else 0
-            snap = build_snapshot(fx, last_min)
+        elif kind == "live":
+            snap = build_snapshot(m["id"], entry, st, ko, now, info)
             st["snapshots"].append(snap)
-            ev = heat.evaluate(st["snapshots"], cfg, st.get("league"))
+            ev = heat.evaluate(st["snapshots"], cfg, st.get("league_name"))
             st["series"].append({k: ev[k] for k in ("minute", "heat", "trend", "state")})
-            print(f"[{st['label']}] {snap['minute']}' heat {ev['heat']} trend {ev['trend']} -> {ev['state']}")
+            print(f"[{st['label']}] {snap['minute']}' ({snap['minute_source']}) "
+                  f"{snap['home']['goals']}-{snap['away']['goals']} "
+                  f"heat {ev['heat']} trend {ev['trend']} -> {ev['state']}")
             maybe_alert(st, snap, ev, cfg, day)
         else:
-            print(f"[{st['label']}] status {status}, not polling")
+            print(f"[{st['label']}] {entry.get('eventStage', 'not in the live list')}, not polling")
         save_json(path, st)
 
     save_json(DAY_STATE, day)

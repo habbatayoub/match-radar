@@ -2,13 +2,15 @@
 
 A snapshot looks like:
   {"minute": 62,
-   "home": {"goals": 1, "sot": 3, "shots": 8, "corners": 4, "fouls": 9},
+   "home": {"goals": 1, "xg": 0.8, "sot": 3, "shots": 8, "corners": 4,
+            "fouls": 9, "big": 1, "box": 14},
    "away": {...same keys...}}
 Counters are cumulative, so the difference between two snapshots is
 exactly what happened between them.
 """
+import math
 
-KEYS = ("goals", "sot", "shots", "corners", "fouls")
+KEYS = ("goals", "xg", "sot", "shots", "corners", "fouls", "big", "box")
 ZERO = {k: 0 for k in KEYS}
 RANK = {"cold": 0, "warming": 1, "hot": 2}
 
@@ -21,7 +23,7 @@ def _with_baseline(snaps):
 
 
 def _delta(a, b):
-    return {k: max(0, b[k] - a[k]) for k in KEYS}
+    return {k: max(0, b.get(k, 0) - a.get(k, 0)) for k in KEYS}
 
 
 def slice_score(d, w):
@@ -29,16 +31,31 @@ def slice_score(d, w):
     return (w["goal"] * d["goals"]
             + w["shot_on_target"] * d["sot"]
             + w["shot_other"] * other_shots
-            + w["corner"] * d["corners"])
+            + w["corner"] * d["corners"]
+            + w.get("big_chance", 0) * d["big"]
+            + w.get("xg", 0) * d["xg"]
+            + w.get("box_touch", 0) * d["box"])
 
 
 def _momentum(snaps, side, cfg):
+    """Sum of what happened in each slice, faded by how long ago it happened.
+
+    A slice covering minutes a..b is weighted by the AVERAGE fade over that
+    span, so a late 10-minute poll and a normal 5-minute poll are treated alike.
+    """
     latest = snaps[-1]["minute"]
+    hl = cfg["half_life_minutes"]
+    k = math.log(2) / hl
     total = 0.0
     for a, b in zip(snaps, snaps[1:]):
         score = slice_score(_delta(a[side], b[side]), cfg["weights"])
-        age = max(0, latest - b["minute"])
-        total += score * 0.5 ** (age / cfg["half_life_minutes"])  # older = weaker
+        if score == 0:
+            continue
+        dt = max(b["minute"] - a["minute"], 1)
+        age_end = max(0, latest - b["minute"])
+        age_start = age_end + dt
+        fade = (math.exp(-k * age_end) - math.exp(-k * age_start)) / (k * dt)
+        total += score * fade
     return total
 
 

@@ -1,52 +1,37 @@
-# Match Radar
+# Match Radar (SportDB.dev version)
 
-Polls the matches you pick every 5 minutes, scores how "hot" each one is, and sends you a Telegram message when a game starts heating up. Runs free on GitHub Actions, so your laptop can be off.
+Polls the matches you pick every 5 minutes, scores how "hot" each one is from shots, xG, big chances, corners and box touches, and sends a Telegram message when a game starts heating up. Runs free on GitHub Actions.
 
-Leagues (priority order): La Liga, Premier League, Serie A, Bundesliga. Change them in `settings.json`.
+## Secrets (repo Settings > Secrets and variables > Actions)
 
-## One-time setup
+- `SPORTDB_API_KEY` (required): your SportDB.dev key
+- `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (optional): without them, alerts are only printed in the Tick log
 
-1. **Create a GitHub repo** and upload all these files (keep the folder structure, including `.github/workflows`).
-   Use a **public** repo if you can: public repos get unlimited Actions minutes. A private repo has a monthly free allowance that a 5-minute schedule may exceed; check GitHub's billing page. Secrets are never stored in the code, so public is safe for keys, but your picks and logs would be visible.
-2. **API-Football key:** sign up at api-football.com (free plan), copy the key from your dashboard.
-3. **Telegram bot:** message `@BotFather` on Telegram, send `/newbot`, copy the token. Then send any message to your new bot and open `https://api.telegram.org/bot<TOKEN>/getUpdates` in a browser: your chat id is the number under `"chat":{"id":...}`.
-4. In the repo: **Settings > Secrets and variables > Actions > New repository secret**, add:
-   `API_FOOTBALL_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
+The old `API_FOOTBALL_KEY` secret is no longer used.
 
 ## Every match day
 
-1. **Actions > Pick matches > Run workflow** with the ids box empty. It writes `data/today.md` with today's matches, kickoff times in your timezone, and fixture IDs.
-2. Run **Pick matches** again with the IDs you want, for example `1208021 1208025`.
-   (`-1208021` removes one, `clear` empties the list.)
-3. Done. The **Tick** workflow runs every 5 minutes, only calls the API while a picked match is live, and alerts you:
-   - 🌤 silent message: warming up
-   - 🔥 loud message: heating up, tune in
+1. **Actions > Pick matches > Run workflow** with the ids box empty. It writes `data/today.md`: your leagues' matches with kickoff times in your timezone and a match id (8 characters) for each. The bottom of the file lists the competition names found for Spain, England, Italy and Germany so you can check the names in `settings.json`.
+2. Run **Pick matches** again with the ids to monitor, for example `AbCd1234 EfGh5678`. `-AbCd1234` removes one, `clear` empties the list. For another day, fill the **date** box (YYYY-MM-DD, within a few days of today).
+3. **Tick** runs by itself every 5 minutes (11:00-22:55 UTC). It only calls the API while a picked match is in play.
 
-## First thing to verify (important)
+## Request budget (free plan = 1,000 requests in total, not per day)
 
-Run **Tick** manually (Actions > Tick > Run workflow) while a picked match is live and open the log:
-- `stat types available: [...]` shows which stats the API really gives you. The calculator needs shots on goal, total shots, corners and fouls.
-- `requests left today` shows your budget.
-- If you see `[warn] no statistics in fixtures?ids ...`, the multi-match call does not include stats and the script falls back to one extra call per match. That still works, but costs more of your 100 daily requests.
+Each tick costs 1 request for the live list plus 1 per picked match in play. One match costs roughly 30-35 requests. Check your remaining requests in the SportDB dashboard.
+
+## What to verify on the first live match
+
+Open the Tick log (Actions > Tick > the run > Poll picked matches):
+- A line like `[A vs B] ~34' 1-0 heat 8.2 trend 3.1 -> cold` means it works.
+- The minute is estimated from the kickoff clock because the feed gives no minute. It can be off by a few minutes (stoppages, late kickoff). That only blurs the timing, not the stats.
+- Check that the numbers in `data/matches/<id>.json` change from one snapshot to the next. If they never change, the feed does not update live and this source is not suitable.
 
 ## Tuning
 
-Every number is in `settings.json`. Each tick saves its snapshots to `data/matches/<id>.json`. After a game:
+All numbers are in `settings.json`. After a game:
 
     python -m src.replay data/matches/<id>.json
 
-prints the heat curve and the minutes where you would have been alerted, using the current settings. Change a number, replay, compare with the moments you actually wanted. Try it now on the demo:
+prints the heat curve and the minutes where you would have been alerted with the current settings. Demo: `python tests/simulate.py` then `python -m src.replay examples/demo_match.json`.
 
-    python tests/simulate.py
-    python -m src.replay examples/demo_match.json
-
-The shipped numbers are starting guesses. In simulation an average match sits around heat 5-8, "warming" starts at 9, "hot" at 14.
-
-## Files
-
-- `settings.json`: leagues, weights, thresholds, cooldown, daily alert cap
-- `src/heat.py`: the heat calculator
-- `src/tick.py`: one poll (run by the schedule)
-- `src/picker.py`: match list and picks
-- `src/replay.py`: replay saved matches for tuning
-- `data/`: picks, saved match logs, today's list
+The shipped numbers are starting guesses. In simulation a normal match sits around heat 4-9, "warming" starts at 10 and "hot" at 16 (slightly lower for La Liga, higher for Bundesliga).

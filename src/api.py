@@ -1,10 +1,10 @@
-"""Tiny API-Football client (standard library only)."""
+"""Tiny SportDB.dev client (standard library only)."""
 import json
 import os
 import urllib.parse
 import urllib.request
 
-BASE = "https://v3.football.api-sports.io"
+BASE = "https://api.sportdb.dev"
 
 
 class ApiError(Exception):
@@ -12,17 +12,14 @@ class ApiError(Exception):
 
 
 def get(path, params=None):
-    key = os.environ.get("API_FOOTBALL_KEY")
+    key = os.environ.get("SPORTDB_API_KEY")
     if not key:
-        raise ApiError("API_FOOTBALL_KEY is not set")
-    url = f"{BASE}/{path}"
+        raise ApiError("SPORTDB_API_KEY is not set")
+    url = BASE + path
     if params:
         url += "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"x-apisports-key": key})
+    req = urllib.request.Request(url, headers={"X-API-Key": key, "User-Agent": "match-radar/1.0"})
     with urllib.request.urlopen(req, timeout=30) as r:
-        left = r.headers.get("x-ratelimit-requests-remaining")
         body = json.load(r)
-    if body.get("errors"):
-        raise ApiError(str(body["errors"]))
-    print(f"[api] {path} ok - requests left today: {left}")
-    return body.get("response", [])
+    print(f"[api] GET {path} ok")
+    return body

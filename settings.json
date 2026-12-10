@@ -1,22 +1,353 @@
 {
   "timezone": "Africa/Casablanca",
   "leagues": [
-    {"id": 140, "name": "La Liga", "priority": 1},
-    {"id": 39, "name": "Premier League", "priority": 2},
-    {"id": 135, "name": "Serie A", "priority": 3},
-    {"id": 78, "name": "Bundesliga", "priority": 4}
+    {
+      "name": "La Liga",
+      "priority": 1,
+      "tournament": "SPAIN: LaLiga",
+      "espn": "esp.1"
+    },
+    {
+      "name": "Premier League",
+      "priority": 2,
+      "tournament": "ENGLAND: Premier League",
+      "espn": "eng.1"
+    },
+    {
+      "name": "Serie A",
+      "priority": 3,
+      "tournament": "ITALY: Serie A",
+      "espn": "ita.1"
+    },
+    {
+      "name": "Bundesliga",
+      "priority": 4,
+      "tournament": "GERMANY: Bundesliga",
+      "espn": "ger.1"
+    },
+    {
+      "name": "Ligue 1",
+      "priority": 5,
+      "tournament": "FRANCE: Ligue 1",
+      "espn": "fra.1"
+    },
+    {
+      "name": "Champions League",
+      "priority": 6,
+      "contains": [
+        "europe",
+        "champions league"
+      ],
+      "exclude": [
+        "women",
+        "u17",
+        "u18",
+        "u19",
+        "u21",
+        "u23",
+        "youth",
+        "qualif"
+      ],
+      "espn": "uefa.champions"
+    },
+    {
+      "name": "Europa League",
+      "priority": 7,
+      "contains": [
+        "europe",
+        "europa league"
+      ],
+      "exclude": [
+        "women",
+        "u17",
+        "u18",
+        "u19",
+        "u21",
+        "u23",
+        "youth",
+        "qualif"
+      ],
+      "espn": "uefa.europa"
+    },
+    {
+      "name": "Conference League",
+      "priority": 8,
+      "contains": [
+        "europe",
+        "conference league"
+      ],
+      "exclude": [
+        "women",
+        "u17",
+        "u18",
+        "u19",
+        "u21",
+        "u23",
+        "youth",
+        "qualif"
+      ],
+      "espn": "uefa.europa.conf"
+    },
+    {
+      "name": "Copa del Rey",
+      "priority": 9,
+      "contains": [
+        "spain",
+        "copa del rey"
+      ],
+      "exclude": [
+        "women",
+        "u17",
+        "u18",
+        "u19",
+        "u21",
+        "u23",
+        "youth",
+        "qualif"
+      ],
+      "espn": "esp.copa_del_rey"
+    },
+    {
+      "name": "FA Cup",
+      "priority": 10,
+      "contains": [
+        "england",
+        "fa cup"
+      ],
+      "exclude": [
+        "women",
+        "u17",
+        "u18",
+        "u19",
+        "u21",
+        "u23",
+        "youth",
+        "qualif"
+      ],
+      "espn": "eng.fa"
+    },
+    {
+      "name": "EFL Cup",
+      "priority": 11,
+      "contains": [
+        "england",
+        "efl cup"
+      ],
+      "exclude": [
+        "women",
+        "u17",
+        "u18",
+        "u19",
+        "u21",
+        "u23",
+        "youth",
+        "qualif"
+      ],
+      "espn": "eng.league_cup"
+    },
+    {
+      "name": "Coppa Italia",
+      "priority": 12,
+      "contains": [
+        "italy",
+        "coppa italia"
+      ],
+      "exclude": [
+        "women",
+        "u17",
+        "u18",
+        "u19",
+        "u21",
+        "u23",
+        "youth",
+        "qualif"
+      ],
+      "espn": "ita.coppa_italia"
+    },
+    {
+      "name": "DFB-Pokal",
+      "priority": 13,
+      "contains": [
+        "germany",
+        "dfb pokal"
+      ],
+      "exclude": [
+        "women",
+        "u17",
+        "u18",
+        "u19",
+        "u21",
+        "u23",
+        "youth",
+        "qualif"
+      ],
+      "espn": "ger.dfb_pokal"
+    },
+    {
+      "name": "Coupe de France",
+      "priority": 14,
+      "contains": [
+        "france",
+        "coupe de france"
+      ],
+      "exclude": [
+        "women",
+        "u17",
+        "u18",
+        "u19",
+        "u21",
+        "u23",
+        "youth",
+        "qualif"
+      ],
+      "espn": "fra.coupe_de_france"
+    },
+    {
+      "name": "Botola Pro",
+      "priority": 15,
+      "contains": [
+        "morocco",
+        "botola pro"
+      ],
+      "exclude": [
+        "pro2",
+        "women",
+        "u19",
+        "u21",
+        "u23"
+      ],
+      "espn": "mar.1"
+    },
+    {
+      "name": "AFC Champions League",
+      "priority": 16,
+      "contains": [
+        "asia",
+        "champions league"
+      ],
+      "exclude": [
+        "championsleague2",
+        "championsleaguetwo",
+        "women",
+        "qualif"
+      ],
+      "espn": "afc.champions"
+    },
+    {
+      "name": "CAF Champions League",
+      "priority": 17,
+      "contains": [
+        "africa",
+        "champions league"
+      ],
+      "exclude": [
+        "women",
+        "u17",
+        "u18",
+        "u19",
+        "u21",
+        "u23",
+        "youth",
+        "qualif"
+      ],
+      "espn": "caf.champions"
+    },
+    {
+      "name": "CAF Confederation Cup",
+      "priority": 18,
+      "contains": [
+        "africa",
+        "confederation"
+      ],
+      "exclude": [
+        "women",
+        "u17",
+        "u18",
+        "u19",
+        "u21",
+        "u23",
+        "youth",
+        "qualif"
+      ],
+      "espn": "caf.confed"
+    },
+    {
+      "name": "FIFA U-17 World Cup",
+      "priority": 19,
+      "contains": [
+        "world",
+        "u17"
+      ],
+      "exclude": [
+        "women",
+        "qualif"
+      ]
+    },
+    {
+      "name": "FIFA U-20 World Cup",
+      "priority": 20,
+      "contains": [
+        "world",
+        "u20"
+      ],
+      "exclude": [
+        "women",
+        "qualif"
+      ]
+    },
+    {
+      "name": "FIFA Intercontinental Cup",
+      "priority": 21,
+      "contains": [
+        "intercontinental"
+      ],
+      "exclude": [
+        "women"
+      ]
+    },
+    {
+      "name": "FIFA Club World Cup",
+      "priority": 22,
+      "contains": [
+        "world",
+        "club world cup"
+      ],
+      "exclude": [
+        "women",
+        "qualif"
+      ],
+      "espn": "fifa.cwc"
+    }
   ],
-  "weights": {"goal": 3, "shot_on_target": 2, "shot_other": 1, "corner": 0.7},
+  "weights": {
+    "goal": 3,
+    "shot_on_target": 1.5,
+    "shot_other": 0.8,
+    "corner": 0.5,
+    "big_chance": 2,
+    "xg": 3,
+    "box_touch": 0.05
+  },
   "half_life_minutes": 7,
   "two_sided_bonus": 0.5,
   "foul_penalty": 0.15,
   "recent_window_minutes": 10,
   "trend_lookback_minutes": 10,
   "min_minute": 15,
-  "thresholds": {"warming": 9, "worth_watching": 14},
+  "start_after_minutes": 10,
+  "thresholds": {
+    "warming": 10,
+    "worth_watching": 16
+  },
   "hot_min_trend": -2,
-  "league_threshold_multiplier": {"140": 0.9, "39": 0.95, "135": 1.0, "78": 1.05},
+  "league_threshold_multiplier": {
+    "La Liga": 0.9,
+    "Premier League": 0.95,
+    "Serie A": 1.0,
+    "Bundesliga": 1.05
+  },
   "alert_cooldown_minutes": 10,
   "daily_alert_cap": 4,
-  "max_match_hours": 3
+  "max_match_hours": 3,
+  "use_espn": true
 }

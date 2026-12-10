@@ -53,7 +53,7 @@ Run the **Pick matches** workflow with the IDs you want to monitor.
 
 | ID | Kickoff | Match | Status |
 |---|---|---|---|
-| YBGjRJVN | 13:00 | Spain U17 vs Senegal U17 | ⏳ |
+| YBGjRJVN | 13:00 | Spain U17 vs Senegal U17 | 🟢 live |
 | SIgBX0i4 | 15:00 | France U17 vs Italy U17 | ⏳ |
 
 ---

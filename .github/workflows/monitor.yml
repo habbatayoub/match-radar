@@ -1,0 +1,55 @@
+name: Monitor
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: match-radar-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Poll every 5 minutes while picked matches are pending
+        env:
+          SPORTDB_API_KEY: ${{ secrets.SPORTDB_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          git config user.name "match-radar"
+          git config user.email "match-radar@users.noreply.github.com"
+          git pull --rebase -q
+          python -m src.pending || { echo "Nothing to monitor, stopping."; exit 0; }
+          LIMIT=$((5*3600 + 30*60))
+          while [ $SECONDS -lt $LIMIT ]; do
+            NEXT=$((SECONDS + 300))
+            python -m src.tick || echo "tick failed, will retry next round"
+            git add data
+            if ! git diff --cached --quiet; then
+              git commit -q -m "tick $(date -u +%H:%M)"
+              git pull --rebase -q && git push -q || echo "push failed, will retry next round"
+            fi
+            python -m src.pending || { echo "All picked matches are done, stopping."; break; }
+            git pull --rebase -q || true
+            NOW=$SECONDS
+            if [ $NOW -lt $NEXT ]; then sleep $((NEXT - NOW)); fi
+          done
+      - name: Continue in a fresh job if matches are still pending
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull --rebase -q || true
+          if python -m src.pending; then
+            echo "Still pending, starting a new monitor run."
+            gh workflow run monitor.yml
+          fi

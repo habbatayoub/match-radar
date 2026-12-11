@@ -1,0 +1,53 @@
+{
+  "id": "db53RZE8",
+  "label": "Elche vs Sevilla",
+  "league": "La Liga",
+  "league_name": "La Liga",
+  "kickoff": "2026-12-11T20:00:00+00:00",
+  "home": "Elche",
+  "away": "Sevilla",
+  "espn": "esp.1",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 7,
+      "minute_source": "espn",
+      "stage": "LIVE",
+      "at": "2026-12-11T20:10:34+00:00",
+      "home": {
+        "xg": 0.14,
+        "shots": 1,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 0,
+        "big": 0,
+        "box": 2,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 1,
+        "fouls": 1,
+        "big": 0,
+        "box": 2,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 7,
+      "heat": 1.45,
+      "trend": 1.45,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

@@ -398,6 +398,32 @@
         "box": 0,
         "goals": 3
       }
+    },
+    {
+      "minute": 85,
+      "minute_source": "clock",
+      "stage": "LIVE",
+      "at": "2026-12-11T21:40:34+00:00",
+      "home": {
+        "xg": 0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 3,
+        "big": 0,
+        "box": 0,
+        "goals": 2
+      },
+      "away": {
+        "xg": 0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 5,
+        "big": 0,
+        "box": 0,
+        "goals": 3
+      }
     }
   ],
   "series": [
@@ -502,6 +528,13 @@
       "heat": 0.36,
       "score": 1,
       "trend": -0.61,
+      "state": "cold"
+    },
+    {
+      "minute": 85,
+      "heat": 0.22,
+      "score": 1,
+      "trend": -0.37,
       "state": "cold"
     }
   ],

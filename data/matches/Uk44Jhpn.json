@@ -7,7 +7,7 @@
   "home": "Auxerre",
   "away": "Toulouse",
   "espn": "fra.1",
-  "done": false,
+  "done": true,
   "snapshots": [
     {
       "minute": 10,

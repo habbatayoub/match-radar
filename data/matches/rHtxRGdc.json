@@ -7,7 +7,7 @@
   "home": "Hamburger SV",
   "away": "Schalke",
   "espn": "ger.1",
-  "done": false,
+  "done": true,
   "snapshots": [
     {
       "minute": 21,

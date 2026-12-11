@@ -1,0 +1,53 @@
+{
+  "id": "f1eBYCTF",
+  "label": "Udinese vs Frosinone",
+  "league": "Serie A",
+  "league_name": "Serie A",
+  "kickoff": "2026-12-11T19:45:00+00:00",
+  "home": "Udinese",
+  "away": "Frosinone",
+  "espn": "ita.1",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 9,
+      "minute_source": "espn",
+      "stage": "LIVE",
+      "at": "2026-12-11T19:55:34+00:00",
+      "home": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 0,
+        "big": 0,
+        "box": 2,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0.79,
+        "shots": 4,
+        "sot": 2,
+        "corners": 0,
+        "fouls": 2,
+        "big": 1,
+        "box": 4,
+        "goals": 1
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 9,
+      "heat": 7.85,
+      "trend": 7.85,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

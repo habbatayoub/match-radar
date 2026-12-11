@@ -19,7 +19,7 @@ def main():
     st = load_json(args.match_file)
     snaps = st["snapshots"]
     print(f"{st['label']}  (league {st.get('league')})\n")
-    print(" min  score   heat  trend  state    ")
+    print(" min  score   heat  /100  trend  state    ")
     prev = 0
     for i in range(1, len(snaps) + 1):
         ev = heat.evaluate(snaps[:i], cfg, st.get("league"))
@@ -28,7 +28,7 @@ def main():
         mark = "  <-- ALERT" if rank > prev and rank > 0 else ""
         prev = rank
         bar = "#" * int(ev["heat"])
-        print(f"{ev['minute']:>4}  {s['home']['goals']}-{s['away']['goals']}   {ev['heat']:>5.1f} {ev['trend']:>+6.1f}  {ev['state']:<8} {bar}{mark}")
+        print(f"{ev['minute']:>4}  {s['home']['goals']}-{s['away']['goals']}   {ev['heat']:>5.1f} {ev['score']:>5}  {ev['trend']:>+5.1f}  {ev['state']:<8} {bar}{mark}")
 
 
 if __name__ == "__main__":

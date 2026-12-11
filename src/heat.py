@@ -85,6 +85,17 @@ def heat_at(snaps, cfg):
     return {"heat": max(0.0, heat), "home": mh, "away": ma}
 
 
+def score100(heat_value, warm_t, hot_t):
+    """Map raw heat to a 0-100 gauge: warming line = 40, hot line = 70, twice the hot line = 100."""
+    if heat_value <= 0:
+        return 0
+    if heat_value < warm_t:
+        return round(40 * heat_value / warm_t)
+    if heat_value < hot_t:
+        return round(40 + 30 * (heat_value - warm_t) / (hot_t - warm_t))
+    return min(100, round(70 + 30 * (heat_value - hot_t) / hot_t))
+
+
 def evaluate(snaps, cfg, league_id=None):
     now = heat_at(snaps, cfg)
     minute = snaps[-1]["minute"]
@@ -103,5 +114,6 @@ def evaluate(snaps, cfg, league_id=None):
         state = "warming"
     else:
         state = "cold"
-    return {"minute": minute, "heat": round(now["heat"], 2), "trend": round(trend, 2),
+    return {"minute": minute, "heat": round(now["heat"], 2), "score": score100(now["heat"], warm_t, hot_t),
+            "trend": round(trend, 2),
             "home": round(now["home"], 2), "away": round(now["away"], 2), "state": state}

@@ -105,7 +105,7 @@ def message(st, snap, ev, cfg):
             f"Last {cfg['recent_window_minutes']} min: shots {h['shots']}-{a['shots']}, "
             f"on target {h['sot']}-{a['sot']}, corners {h['corners']}-{a['corners']}, "
             f"xG {h['xg']:.2f}-{a['xg']:.2f}\n"
-            f"Heat {ev['heat']:.1f} (trend {ev['trend']:+.1f})")
+            f"Heat {ev['score']}/100 (trend {ev['trend']:+.1f})")
 
 
 def push_text(st, snap, ev, cfg):
@@ -137,7 +137,7 @@ def maybe_alert(st, snap, ev, cfg, day):
         title, body = push_text(st, snap, ev, cfg)
         push.send_all(title, body, st["id"], f"{st['id']}-{ev['state']}")
     st["last_alert"] = {"rank": rank, "at": now.isoformat(timespec="seconds")}
-    st["alerts"].append({"minute": snap["minute"], "state": ev["state"], "heat": ev["heat"]})
+    st["alerts"].append({"minute": snap["minute"], "state": ev["state"], "heat": ev["heat"], "score": ev["score"]})
     day["alerts"] += 1
 
 
@@ -217,10 +217,10 @@ def main():
             snap = build_snapshot(m["id"], entry, st, ko, now, info)
             st["snapshots"].append(snap)
             ev = heat.evaluate(st["snapshots"], cfg, st.get("league_name"))
-            st["series"].append({k: ev[k] for k in ("minute", "heat", "trend", "state")})
+            st["series"].append({k: ev[k] for k in ("minute", "heat", "score", "trend", "state")})
             print(f"[{st['label']}] {snap['minute']}' ({snap['minute_source']}) "
                   f"{snap['home']['goals']}-{snap['away']['goals']} "
-                  f"heat {ev['heat']} trend {ev['trend']} -> {ev['state']}")
+                  f"heat {ev['heat']} (score {ev['score']}/100) trend {ev['trend']} -> {ev['state']}")
             maybe_alert(st, snap, ev, cfg, day)
         else:
             print(f"[{st['label']}] {entry.get('eventStage', 'not in the live list')}, not polling")

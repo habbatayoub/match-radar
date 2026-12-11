@@ -89,6 +89,66 @@
       "league": "FIFA U-17 World Cup",
       "league_name": "FIFA U-17 World Cup",
       "kickoff": "2026-12-10T15:00:00+00:00"
+    },
+    {
+      "id": "db53RZE8",
+      "label": "Elche vs Sevilla",
+      "home": "Elche",
+      "away": "Sevilla",
+      "espn": "esp.1",
+      "league": "La Liga",
+      "league_name": "La Liga",
+      "kickoff": "2026-12-11T20:00:00+00:00"
+    },
+    {
+      "id": "f1eBYCTF",
+      "label": "Udinese vs Frosinone",
+      "home": "Udinese",
+      "away": "Frosinone",
+      "espn": "ita.1",
+      "league": "Serie A",
+      "league_name": "Serie A",
+      "kickoff": "2026-12-11T19:45:00+00:00"
+    },
+    {
+      "id": "rHtxRGdc",
+      "label": "Hamburger SV vs Schalke",
+      "home": "Hamburger SV",
+      "away": "Schalke",
+      "espn": "ger.1",
+      "league": "Bundesliga",
+      "league_name": "Bundesliga",
+      "kickoff": "2026-12-11T19:30:00+00:00"
+    },
+    {
+      "id": "Uk44Jhpn",
+      "label": "Auxerre vs Toulouse",
+      "home": "Auxerre",
+      "away": "Toulouse",
+      "espn": "fra.1",
+      "league": "Ligue 1",
+      "league_name": "Ligue 1",
+      "kickoff": "2026-12-11T19:45:00+00:00"
+    },
+    {
+      "id": "2BQe3KJc",
+      "label": "Kawkab Marrakech vs Moghreb Tetouan",
+      "home": "Kawkab Marrakech",
+      "away": "Moghreb Tetouan",
+      "espn": "mar.1",
+      "league": "Botola Pro",
+      "league_name": "Botola Pro",
+      "kickoff": "2026-12-11T18:00:00+00:00"
+    },
+    {
+      "id": "AyU31blA",
+      "label": "Widad Temara vs FUS Rabat",
+      "home": "Widad Temara",
+      "away": "FUS Rabat",
+      "espn": "mar.1",
+      "league": "Botola Pro",
+      "league_name": "Botola Pro",
+      "kickoff": "2026-12-11T20:00:00+00:00"
     }
   ]
 }

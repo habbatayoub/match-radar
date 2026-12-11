@@ -7,7 +7,7 @@
   "home": "Kawkab Marrakech",
   "away": "Moghreb Tetouan",
   "espn": "mar.1",
-  "done": false,
+  "done": true,
   "snapshots": [
     {
       "minute": 95,

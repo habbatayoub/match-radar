@@ -79,10 +79,21 @@ def main():
     (DATA / "today.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"{len(mine)} matches written to data/today.md ({len(data)} in the feed)")
 
+    picks = (load_json(PICKS, {"matches": []}) or {"matches": []})["matches"]
+
+    # forget old picks on every run (their saved data stays in data/matches as history)
+    keep = timedelta(hours=cfg.get("keep_picks_hours", 12))
+    fresh = [p for p in picks if parse_dt(p["kickoff"]) > utcnow() - keep]
+    removed_old = len(picks) - len(fresh)
+    picks = fresh
+    if removed_old:
+        print(f"Removed {removed_old} old pick(s)")
+
     tokens = [t for t in re.split(r"[\s,]+", args.ids.strip()) if t]
     if not tokens:
+        if removed_old:
+            save_json(PICKS, {"matches": picks})
         return
-    picks = (load_json(PICKS, {"matches": []}) or {"matches": []})["matches"]
     if tokens == ["clear"]:
         picks = []
     else:
@@ -105,8 +116,6 @@ def main():
                 picks = [p for p in picks if p["id"] != t] + [pick]
             else:
                 print(f"[warn] ignoring '{t}'")
-    cutoff = utcnow() - timedelta(days=2)
-    picks = [p for p in picks if parse_dt(p["kickoff"]) > cutoff]
     save_json(PICKS, {"matches": picks})
     print("Picks now:", [p["label"] for p in picks])
 

@@ -13,8 +13,8 @@ on:
         default: ""
 
 permissions:
-  actions: write
   contents: write
+  actions: write
 
 concurrency:
   group: match-radar-data
@@ -48,4 +48,5 @@ jobs:
         if: ${{ inputs.ids != '' && inputs.ids != 'clear' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run monitor.yml    
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run monitor.yml

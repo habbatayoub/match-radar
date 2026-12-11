@@ -1,5 +1,6 @@
 name: Tick
 
+# Manual single poll, for testing. The Monitor workflow does the regular polling.
 on:
   workflow_dispatch:
 
@@ -19,11 +20,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install push library
+        run: pip install pywebpush
       - name: Poll picked matches
         env:
           SPORTDB_API_KEY: ${{ secrets.SPORTDB_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
         run: python -m src.tick
       - name: Save data
         run: |

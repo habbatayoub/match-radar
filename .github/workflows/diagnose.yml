@@ -1,0 +1,38 @@
+name: Diagnose
+
+# Prints a health report: secrets present, picks, saved data, Monitor runs, ESPN and (optionally) SportDB status.
+on:
+  workflow_dispatch:
+    inputs:
+      use_sportdb:
+        description: "Also ask SportDB for the live status of your picks (uses 1 request)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recent Monitor runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh run list --workflow monitor.yml --limit 5 || echo "No Monitor runs found (or monitor.yml is missing)"
+      - name: Health report
+        env:
+          SPORTDB_API_KEY: ${{ secrets.SPORTDB_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
+          DIAG_API: ${{ inputs.use_sportdb }}
+        run: python -m src.diagnose

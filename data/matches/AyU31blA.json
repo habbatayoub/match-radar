@@ -1,0 +1,53 @@
+{
+  "id": "AyU31blA",
+  "label": "Widad Temara vs FUS Rabat",
+  "league": "Botola Pro",
+  "league_name": "Botola Pro",
+  "kickoff": "2026-12-11T20:00:00+00:00",
+  "home": "Widad Temara",
+  "away": "FUS Rabat",
+  "espn": "mar.1",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 15,
+      "minute_source": "clock",
+      "stage": "LIVE",
+      "at": "2026-12-11T20:15:34+00:00",
+      "home": {
+        "xg": 0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 3,
+        "big": 0,
+        "box": 0,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 5,
+        "big": 0,
+        "box": 0,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 15,
+      "heat": 0.0,
+      "trend": 0.0,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

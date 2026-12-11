@@ -6,7 +6,7 @@ plus ONE stats call per picked match that is in play.
 import re
 from datetime import timedelta
 
-from . import api, espn, heat, notify
+from . import api, espn, heat, notify, push
 from .common import (DAY_STATE, MATCHES, PICKS, load_json, load_settings,
                      parse_dt, save_json, utcnow)
 
@@ -108,6 +108,16 @@ def message(st, snap, ev, cfg):
             f"Heat {ev['heat']:.1f} (trend {ev['trend']:+.1f})")
 
 
+def push_text(st, snap, ev, cfg):
+    r = heat.recent(st["snapshots"], cfg["recent_window_minutes"])
+    h, a = r["home"], r["away"]
+    icon, word = ("🔥", "heating up") if ev["state"] == "hot" else ("🌤", "warming up")
+    title = f"{icon} {st['label']} is {word}"
+    body = (f"{snap['home']['goals']}-{snap['away']['goals']} ({snap['minute']}') · shots {h['shots']}-{a['shots']}, "
+            f"on target {h['sot']}-{a['sot']}, xG {h['xg']:.1f}-{a['xg']:.1f}")
+    return title, body
+
+
 def maybe_alert(st, snap, ev, cfg, day):
     rank = heat.RANK[ev["state"]]
     prev = st["last_rank"]
@@ -123,6 +133,9 @@ def maybe_alert(st, snap, ev, cfg, day):
         print("[alert] daily cap reached, skipping")
         return
     notify.send(message(st, snap, ev, cfg), silent=(ev["state"] == "warming"))
+    if cfg.get("push", True):
+        title, body = push_text(st, snap, ev, cfg)
+        push.send_all(title, body, st["id"], f"{st['id']}-{ev['state']}")
     st["last_alert"] = {"rank": rank, "at": now.isoformat(timespec="seconds")}
     st["alerts"].append({"minute": snap["minute"], "state": ev["state"], "heat": ev["heat"]})
     day["alerts"] += 1

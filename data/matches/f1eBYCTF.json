@@ -7,7 +7,7 @@
   "home": "Udinese",
   "away": "Frosinone",
   "espn": "ita.1",
-  "done": false,
+  "done": true,
   "snapshots": [
     {
       "minute": 9,

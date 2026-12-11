@@ -1,0 +1,53 @@
+{
+  "id": "rHtxRGdc",
+  "label": "Hamburger SV vs Schalke",
+  "league": "Bundesliga",
+  "league_name": "Bundesliga",
+  "kickoff": "2026-12-11T19:30:00+00:00",
+  "home": "Hamburger SV",
+  "away": "Schalke",
+  "espn": "ger.1",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 21,
+      "minute_source": "espn",
+      "stage": "LIVE",
+      "at": "2026-12-11T19:50:34+00:00",
+      "home": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 2,
+        "big": 0,
+        "box": 0,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0.84,
+        "shots": 3,
+        "sot": 2,
+        "corners": 0,
+        "fouls": 2,
+        "big": 2,
+        "box": 4,
+        "goals": 2
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 21,
+      "heat": 6.35,
+      "trend": 6.35,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

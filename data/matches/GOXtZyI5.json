@@ -1,0 +1,19 @@
+{
+  "id": "GOXtZyI5",
+  "label": "Lyon vs Royale Union SG",
+  "league": "Europa League",
+  "league_name": "Europa League",
+  "kickoff": "2026-12-10T20:00:00+00:00",
+  "home": "Lyon",
+  "away": "Royale Union SG",
+  "espn": "uefa.europa",
+  "done": true,
+  "snapshots": [],
+  "series": [],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

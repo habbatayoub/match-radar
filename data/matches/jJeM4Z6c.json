@@ -1,0 +1,19 @@
+{
+  "id": "jJeM4Z6c",
+  "label": "AC Milan vs Sunderland",
+  "league": "Europa League",
+  "league_name": "Europa League",
+  "kickoff": "2026-12-10T20:00:00+00:00",
+  "home": "AC Milan",
+  "away": "Sunderland",
+  "espn": "uefa.europa",
+  "done": true,
+  "snapshots": [],
+  "series": [],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

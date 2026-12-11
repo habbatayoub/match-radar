@@ -1,0 +1,19 @@
+{
+  "id": "0YKY1IYP",
+  "label": "Benfica vs OFI Crete",
+  "league": "Europa League",
+  "league_name": "Europa League",
+  "kickoff": "2026-12-10T20:00:00+00:00",
+  "home": "Benfica",
+  "away": "OFI Crete",
+  "espn": "uefa.europa",
+  "done": true,
+  "snapshots": [],
+  "series": [],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

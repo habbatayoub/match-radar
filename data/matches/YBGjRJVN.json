@@ -1,0 +1,19 @@
+{
+  "id": "YBGjRJVN",
+  "label": "Spain U17 vs Senegal U17",
+  "league": "FIFA U-17 World Cup",
+  "league_name": "FIFA U-17 World Cup",
+  "kickoff": "2026-12-10T13:00:00+00:00",
+  "home": "Spain U17",
+  "away": "Senegal U17",
+  "espn": null,
+  "done": true,
+  "snapshots": [],
+  "series": [],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "vLZwBTup",
+  "label": "Freiburg vs Panathinaikos",
+  "league": "Conference League",
+  "league_name": "Conference League",
+  "kickoff": "2026-12-10T17:45:00+00:00",
+  "home": "Freiburg",
+  "away": "Panathinaikos",
+  "espn": "uefa.europa.conf",
+  "done": true,
+  "snapshots": [],
+  "series": [],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

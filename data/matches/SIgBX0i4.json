@@ -1,0 +1,19 @@
+{
+  "id": "SIgBX0i4",
+  "label": "France U17 vs Italy U17",
+  "league": "FIFA U-17 World Cup",
+  "league_name": "FIFA U-17 World Cup",
+  "kickoff": "2026-12-10T15:00:00+00:00",
+  "home": "France U17",
+  "away": "Italy U17",
+  "espn": null,
+  "done": true,
+  "snapshots": [],
+  "series": [],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

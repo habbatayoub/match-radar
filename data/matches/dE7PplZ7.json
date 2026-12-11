@@ -1,0 +1,19 @@
+{
+  "id": "dE7PplZ7",
+  "label": "Marseille vs Celta Vigo",
+  "league": "Europa League",
+  "league_name": "Europa League",
+  "kickoff": "2026-12-10T17:45:00+00:00",
+  "home": "Marseille",
+  "away": "Celta Vigo",
+  "espn": "uefa.europa",
+  "done": true,
+  "snapshots": [],
+  "series": [],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

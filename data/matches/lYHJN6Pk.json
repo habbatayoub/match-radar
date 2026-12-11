@@ -1,0 +1,19 @@
+{
+  "id": "lYHJN6Pk",
+  "label": "Brighton vs Monaco",
+  "league": "Conference League",
+  "league_name": "Conference League",
+  "kickoff": "2026-12-10T20:00:00+00:00",
+  "home": "Brighton",
+  "away": "Monaco",
+  "espn": "uefa.europa.conf",
+  "done": true,
+  "snapshots": [],
+  "series": [],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

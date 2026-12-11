@@ -1,0 +1,53 @@
+{
+  "id": "2BQe3KJc",
+  "label": "Kawkab Marrakech vs Moghreb Tetouan",
+  "league": "Botola Pro",
+  "league_name": "Botola Pro",
+  "kickoff": "2026-12-11T18:00:00+00:00",
+  "home": "Kawkab Marrakech",
+  "away": "Moghreb Tetouan",
+  "espn": "mar.1",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 95,
+      "minute_source": "clock",
+      "stage": "LIVE",
+      "at": "2026-12-11T19:50:34+00:00",
+      "home": {
+        "xg": 0,
+        "shots": 6,
+        "sot": 0,
+        "corners": 4,
+        "fouls": 4,
+        "big": 0,
+        "box": 0,
+        "goals": 1
+      },
+      "away": {
+        "xg": 0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 3,
+        "big": 0,
+        "box": 0,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 95,
+      "heat": 0.0,
+      "trend": 0.0,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

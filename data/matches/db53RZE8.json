@@ -7,7 +7,7 @@
   "home": "Elche",
   "away": "Sevilla",
   "espn": "esp.1",
-  "done": false,
+  "done": true,
   "snapshots": [
     {
       "minute": 7,

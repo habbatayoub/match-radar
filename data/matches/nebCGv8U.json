@@ -1,0 +1,54 @@
+{
+  "id": "nebCGv8U",
+  "label": "Como vs Bologna",
+  "league": "Serie A",
+  "league_name": "Serie A",
+  "kickoff": "2026-12-12T19:45:00+00:00",
+  "home": "Como",
+  "away": "Bologna",
+  "espn": "ita.1",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 9,
+      "minute_source": "espn",
+      "stage": "LIVE",
+      "at": "2026-12-12T19:55:47+00:00",
+      "home": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 0,
+        "big": 0,
+        "box": 0,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 0,
+        "big": 0,
+        "box": 0,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 9,
+      "heat": 0.0,
+      "score": 0,
+      "trend": 0.0,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

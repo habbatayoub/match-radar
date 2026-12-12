@@ -1,0 +1,54 @@
+{
+  "id": "riPrru25",
+  "label": "Manchester City vs Chelsea",
+  "league": "Premier League",
+  "league_name": "Premier League",
+  "kickoff": "2026-12-12T17:30:00+00:00",
+  "home": "Manchester City",
+  "away": "Chelsea",
+  "espn": "eng.1",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 10,
+      "minute_source": "espn",
+      "stage": "LIVE",
+      "at": "2026-12-12T17:40:47+00:00",
+      "home": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 1,
+        "big": 0,
+        "box": 0,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0.13,
+        "shots": 1,
+        "sot": 0,
+        "corners": 2,
+        "fouls": 1,
+        "big": 0,
+        "box": 4,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 10,
+      "heat": 1.22,
+      "score": 5,
+      "trend": 1.22,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

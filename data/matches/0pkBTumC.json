@@ -7,7 +7,7 @@
   "home": "Fulham",
   "away": "Brentford",
   "espn": "eng.1",
-  "done": false,
+  "done": true,
   "snapshots": [
     {
       "minute": 10,

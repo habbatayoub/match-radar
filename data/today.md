@@ -7,7 +7,7 @@ Run the **Pick matches** workflow with the IDs you want to monitor.
 
 | ID | Kickoff | Match | Status |
 |---|---|---|---|
-| 0ffsKi7r | 13:00 | Levante vs Alaves | ⏳ |
+| 0ffsKi7r | 13:00 | Levante vs Alaves | 🟢 live |
 | fenixiTQ | 15:15 | Villarreal vs Rayo Vallecano | ⏳ |
 | nBhkIVye | 17:30 | Malaga vs Barcelona | ⏳ |
 | fBSBLqRk | 20:00 | Betis vs Racing Santander | ⏳ |

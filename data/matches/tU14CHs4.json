@@ -7,7 +7,7 @@
   "home": "Stuttgart",
   "away": "Union Berlin",
   "espn": "ger.1",
-  "done": false,
+  "done": true,
   "snapshots": [
     {
       "minute": 10,

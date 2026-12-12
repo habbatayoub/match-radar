@@ -1,0 +1,54 @@
+{
+  "id": "fBSBLqRk",
+  "label": "Betis vs Racing Santander",
+  "league": "La Liga",
+  "league_name": "La Liga",
+  "kickoff": "2026-12-12T20:00:00+00:00",
+  "home": "Betis",
+  "away": "Racing Santander",
+  "espn": "esp.1",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 7,
+      "minute_source": "espn",
+      "stage": "LIVE",
+      "at": "2026-12-12T20:10:47+00:00",
+      "home": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 0,
+        "big": 0,
+        "box": 0,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 0,
+        "big": 0,
+        "box": 0,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 7,
+      "heat": 0.0,
+      "score": 0,
+      "trend": 0.0,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

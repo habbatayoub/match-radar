@@ -1,0 +1,54 @@
+{
+  "id": "0ffsKi7r",
+  "label": "Levante vs Alaves",
+  "league": "La Liga",
+  "league_name": "La Liga",
+  "kickoff": "2026-12-12T13:00:00+00:00",
+  "home": "Levante",
+  "away": "Alaves",
+  "espn": "esp.1",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 50,
+      "minute_source": "espn",
+      "stage": "LIVE",
+      "at": "2026-12-12T14:10:28+00:00",
+      "home": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 0,
+        "big": 0,
+        "box": 0,
+        "goals": 2
+      },
+      "away": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 0,
+        "big": 0,
+        "box": 0,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 50,
+      "heat": 1.2,
+      "score": 5,
+      "trend": 1.2,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

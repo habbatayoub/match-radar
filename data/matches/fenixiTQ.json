@@ -1,0 +1,54 @@
+{
+  "id": "fenixiTQ",
+  "label": "Villarreal vs Rayo Vallecano",
+  "league": "La Liga",
+  "league_name": "La Liga",
+  "kickoff": "2026-12-12T15:15:00+00:00",
+  "home": "Villarreal",
+  "away": "Rayo Vallecano",
+  "espn": "esp.1",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 10,
+      "minute_source": "espn",
+      "stage": "LIVE",
+      "at": "2026-12-12T15:25:47+00:00",
+      "home": {
+        "xg": 0.07,
+        "shots": 2,
+        "sot": 0,
+        "corners": 2,
+        "fouls": 0,
+        "big": 0,
+        "box": 4,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0.35,
+        "shots": 1,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 0,
+        "big": 1,
+        "box": 1,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 10,
+      "heat": 5.34,
+      "score": 24,
+      "trend": 5.34,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

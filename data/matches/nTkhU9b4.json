@@ -7,7 +7,7 @@
   "home": "PSG",
   "away": "Paris FC",
   "espn": "fra.1",
-  "done": false,
+  "done": true,
   "snapshots": [
     {
       "minute": 10,

@@ -1,0 +1,54 @@
+{
+  "id": "zVViOjwB",
+  "label": "Palmeiras vs Mamelodi Sundowns",
+  "league": "FIFA Intercontinental Cup",
+  "league_name": "FIFA Intercontinental Cup",
+  "kickoff": "2026-12-12T17:00:00+00:00",
+  "home": "Palmeiras",
+  "away": "Mamelodi Sundowns",
+  "espn": null,
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 10,
+      "minute_source": "clock",
+      "stage": "LIVE",
+      "at": "2026-12-12T17:10:47+00:00",
+      "home": {
+        "xg": 0.1,
+        "shots": 1,
+        "sot": 0,
+        "corners": 1,
+        "fouls": 2,
+        "big": 0,
+        "box": 5,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 2,
+        "big": 0,
+        "box": 0,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 10,
+      "heat": 0.57,
+      "score": 2,
+      "trend": 0.57,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

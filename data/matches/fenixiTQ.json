@@ -7,7 +7,7 @@
   "home": "Villarreal",
   "away": "Rayo Vallecano",
   "espn": "esp.1",
-  "done": false,
+  "done": true,
   "snapshots": [
     {
       "minute": 10,

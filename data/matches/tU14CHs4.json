@@ -1,0 +1,54 @@
+{
+  "id": "tU14CHs4",
+  "label": "Stuttgart vs Union Berlin",
+  "league": "Bundesliga",
+  "league_name": "Bundesliga",
+  "kickoff": "2026-12-12T14:30:00+00:00",
+  "home": "Stuttgart",
+  "away": "Union Berlin",
+  "espn": "ger.1",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 10,
+      "minute_source": "espn",
+      "stage": "LIVE",
+      "at": "2026-12-12T14:40:28+00:00",
+      "home": {
+        "xg": 0.12,
+        "shots": 2,
+        "sot": 1,
+        "corners": 1,
+        "fouls": 0,
+        "big": 1,
+        "box": 6,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 1,
+        "big": 0,
+        "box": 1,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 10,
+      "heat": 3.36,
+      "score": 13,
+      "trend": 3.36,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "0pkBTumC",
+  "label": "Fulham vs Brentford",
+  "league": "Premier League",
+  "league_name": "Premier League",
+  "kickoff": "2026-12-12T15:00:00+00:00",
+  "home": "Fulham",
+  "away": "Brentford",
+  "espn": "eng.1",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 10,
+      "minute_source": "espn",
+      "stage": "LIVE",
+      "at": "2026-12-12T15:10:47+00:00",
+      "home": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 2,
+        "big": 0,
+        "box": 0,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0.25,
+        "shots": 1,
+        "sot": 1,
+        "corners": 0,
+        "fouls": 0,
+        "big": 1,
+        "box": 1,
+        "goals": 1
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 10,
+      "heat": 4.33,
+      "score": 18,
+      "trend": 4.33,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

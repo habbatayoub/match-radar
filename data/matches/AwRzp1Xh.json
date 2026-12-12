@@ -1,0 +1,54 @@
+{
+  "id": "AwRzp1Xh",
+  "label": "Liverpool vs Leeds",
+  "league": "Premier League",
+  "league_name": "Premier League",
+  "kickoff": "2026-12-12T15:00:00+00:00",
+  "home": "Liverpool",
+  "away": "Leeds",
+  "espn": "eng.1",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 10,
+      "minute_source": "espn",
+      "stage": "LIVE",
+      "at": "2026-12-12T15:10:47+00:00",
+      "home": {
+        "xg": 0.07,
+        "shots": 1,
+        "sot": 0,
+        "corners": 1,
+        "fouls": 1,
+        "big": 0,
+        "box": 3,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0.08,
+        "shots": 2,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 2,
+        "big": 0,
+        "box": 3,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 10,
+      "heat": 2.39,
+      "score": 10,
+      "trend": 2.39,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

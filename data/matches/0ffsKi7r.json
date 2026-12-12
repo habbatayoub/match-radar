@@ -7,7 +7,7 @@
   "home": "Levante",
   "away": "Alaves",
   "espn": "esp.1",
-  "done": false,
+  "done": true,
   "snapshots": [
     {
       "minute": 50,

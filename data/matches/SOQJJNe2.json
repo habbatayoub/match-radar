@@ -7,7 +7,7 @@
   "home": "Dep. A Coruna",
   "away": "Ath Bilbao",
   "espn": "esp.1",
-  "done": false,
+  "done": true,
   "snapshots": [
     {
       "minute": 45,

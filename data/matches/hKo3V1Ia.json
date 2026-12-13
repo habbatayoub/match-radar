@@ -112,6 +112,32 @@
         "box": 8,
         "goals": 0
       }
+    },
+    {
+      "minute": 33,
+      "minute_source": "espn",
+      "stage": "LIVE",
+      "at": "2026-12-13T19:33:13+00:00",
+      "home": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 1,
+        "big": 0,
+        "box": 1,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0.56,
+        "shots": 3,
+        "sot": 1,
+        "corners": 1,
+        "fouls": 1,
+        "big": 1,
+        "box": 8,
+        "goals": 0
+      }
     }
   ],
   "series": [
@@ -141,6 +167,13 @@
       "heat": 0.99,
       "score": 4,
       "trend": -1.37,
+      "state": "cold"
+    },
+    {
+      "minute": 33,
+      "heat": 0.6,
+      "score": 3,
+      "trend": -1.02,
       "state": "cold"
     }
   ],

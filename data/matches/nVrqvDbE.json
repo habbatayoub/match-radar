@@ -7,7 +7,7 @@
   "home": "Real Sociedad",
   "away": "Getafe",
   "espn": "esp.1",
-  "done": false,
+  "done": true,
   "snapshots": [
     {
       "minute": 9,

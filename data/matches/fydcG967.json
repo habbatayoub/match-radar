@@ -7,7 +7,7 @@
   "home": "Real Madrid",
   "away": "Osasuna",
   "espn": "esp.1",
-  "done": false,
+  "done": true,
   "snapshots": [
     {
       "minute": 11,

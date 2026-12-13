@@ -7,7 +7,7 @@
   "home": "Hoffenheim",
   "away": "Bayern Munich",
   "espn": "ger.1",
-  "done": false,
+  "done": true,
   "snapshots": [
     {
       "minute": 13,

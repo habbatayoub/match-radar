@@ -1,0 +1,54 @@
+{
+  "id": "fydcG967",
+  "label": "Real Madrid vs Osasuna",
+  "league": "La Liga",
+  "league_name": "La Liga",
+  "kickoff": "2026-12-13T20:00:00+00:00",
+  "home": "Real Madrid",
+  "away": "Osasuna",
+  "espn": "esp.1",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 11,
+      "minute_source": "espn",
+      "stage": "LIVE",
+      "at": "2026-12-13T20:13:13+00:00",
+      "home": {
+        "xg": 0.04,
+        "shots": 3,
+        "sot": 2,
+        "corners": 3,
+        "fouls": 1,
+        "big": 0,
+        "box": 4,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 2,
+        "big": 0,
+        "box": 0,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 11,
+      "heat": 2.97,
+      "score": 13,
+      "trend": 2.97,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

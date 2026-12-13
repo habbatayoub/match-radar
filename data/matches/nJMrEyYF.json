@@ -1,0 +1,54 @@
+{
+  "id": "nJMrEyYF",
+  "label": "Wydad AC vs Maghreb Fez",
+  "league": "Botola Pro",
+  "league_name": "Botola Pro",
+  "kickoff": "2026-12-13T18:00:00+00:00",
+  "home": "Wydad AC",
+  "away": "Maghreb Fez",
+  "espn": "mar.1",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 13,
+      "minute_source": "clock",
+      "stage": "LIVE",
+      "at": "2026-12-13T18:13:13+00:00",
+      "home": {
+        "xg": 0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 1,
+        "fouls": 2,
+        "big": 0,
+        "box": 0,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 1,
+        "big": 0,
+        "box": 0,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 13,
+      "heat": 0.0,
+      "score": 0,
+      "trend": 0.0,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

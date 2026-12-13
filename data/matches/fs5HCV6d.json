@@ -1,0 +1,54 @@
+{
+  "id": "fs5HCV6d",
+  "label": "Napoli vs AC Milan",
+  "league": "Serie A",
+  "league_name": "Serie A",
+  "kickoff": "2026-12-13T19:45:00+00:00",
+  "home": "Napoli",
+  "away": "AC Milan",
+  "espn": "ita.1",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 13,
+      "minute_source": "espn",
+      "stage": "LIVE",
+      "at": "2026-12-13T19:58:13+00:00",
+      "home": {
+        "xg": 0.51,
+        "shots": 3,
+        "sot": 2,
+        "corners": 1,
+        "fouls": 1,
+        "big": 1,
+        "box": 6,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0.08,
+        "shots": 1,
+        "sot": 1,
+        "corners": 0,
+        "fouls": 0,
+        "big": 0,
+        "box": 2,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 13,
+      "heat": 5.97,
+      "score": 24,
+      "trend": 5.97,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

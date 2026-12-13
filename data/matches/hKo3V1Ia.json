@@ -1,0 +1,54 @@
+{
+  "id": "hKo3V1Ia",
+  "label": "Crystal Palace vs Manchester Utd",
+  "league": "Premier League",
+  "league_name": "Premier League",
+  "kickoff": "2026-12-13T19:00:00+00:00",
+  "home": "Crystal Palace",
+  "away": "Manchester Utd",
+  "espn": "eng.1",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 13,
+      "minute_source": "espn",
+      "stage": "LIVE",
+      "at": "2026-12-13T19:13:13+00:00",
+      "home": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 1,
+        "big": 0,
+        "box": 1,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0.56,
+        "shots": 3,
+        "sot": 1,
+        "corners": 1,
+        "fouls": 1,
+        "big": 1,
+        "box": 8,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 13,
+      "heat": 4.06,
+      "score": 17,
+      "trend": 4.06,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

@@ -7,7 +7,7 @@
   "home": "Napoli",
   "away": "Fiorentina",
   "espn": "ita.coppa_italia",
-  "done": false,
+  "done": true,
   "snapshots": [
     {
       "minute": 15,

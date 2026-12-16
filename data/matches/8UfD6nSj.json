@@ -1,0 +1,54 @@
+{
+  "id": "8UfD6nSj",
+  "label": "Crystal Palace vs Sunderland",
+  "league": "EFL Cup",
+  "league_name": "EFL Cup",
+  "kickoff": "2026-12-16T19:30:00+00:00",
+  "home": "Crystal Palace",
+  "away": "Sunderland",
+  "espn": "eng.league_cup",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 15,
+      "minute_source": "espn",
+      "stage": "LIVE",
+      "at": "2026-12-16T19:44:52+00:00",
+      "home": {
+        "xg": 0.14,
+        "shots": 2,
+        "sot": 1,
+        "corners": 1,
+        "fouls": 1,
+        "big": 0,
+        "box": 3,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0.14,
+        "shots": 3,
+        "sot": 2,
+        "corners": 1,
+        "fouls": 1,
+        "big": 0,
+        "box": 2,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 15,
+      "heat": 4.84,
+      "score": 19,
+      "trend": 4.84,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

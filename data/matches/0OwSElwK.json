@@ -1,0 +1,54 @@
+{
+  "id": "0OwSElwK",
+  "label": "Napoli vs Fiorentina",
+  "league": "Coppa Italia",
+  "league_name": "Coppa Italia",
+  "kickoff": "2026-12-16T20:00:00+00:00",
+  "home": "Napoli",
+  "away": "Fiorentina",
+  "espn": "ita.coppa_italia",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 15,
+      "minute_source": "espn",
+      "stage": "LIVE",
+      "at": "2026-12-16T20:14:52+00:00",
+      "home": {
+        "xg": 0.08,
+        "shots": 3,
+        "sot": 1,
+        "corners": 3,
+        "fouls": 1,
+        "big": 0,
+        "box": 2,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0.04,
+        "shots": 2,
+        "sot": 0,
+        "corners": 1,
+        "fouls": 0,
+        "big": 0,
+        "box": 7,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 15,
+      "heat": 4.43,
+      "score": 18,
+      "trend": 4.43,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

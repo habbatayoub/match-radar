@@ -1,0 +1,54 @@
+{
+  "id": "zymaUkKc",
+  "label": "Liverpool vs Bournemouth",
+  "league": "EFL Cup",
+  "league_name": "EFL Cup",
+  "kickoff": "2026-12-16T20:00:00+00:00",
+  "home": "Liverpool",
+  "away": "Bournemouth",
+  "espn": "eng.league_cup",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 15,
+      "minute_source": "espn",
+      "stage": "LIVE",
+      "at": "2026-12-16T20:14:52+00:00",
+      "home": {
+        "xg": 0.1,
+        "shots": 1,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 4,
+        "big": 0,
+        "box": 2,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0.17,
+        "shots": 4,
+        "sot": 1,
+        "corners": 0,
+        "fouls": 0,
+        "big": 0,
+        "box": 5,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 15,
+      "heat": 2.76,
+      "score": 11,
+      "trend": 2.76,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

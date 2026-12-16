@@ -1,0 +1,54 @@
+{
+  "id": "ryJ8UHOM",
+  "label": "PSG vs Mamelodi Sundowns",
+  "league": "FIFA Intercontinental Cup",
+  "league_name": "FIFA Intercontinental Cup",
+  "kickoff": "2026-12-16T16:00:00+00:00",
+  "home": "PSG",
+  "away": "Mamelodi Sundowns",
+  "espn": null,
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 14,
+      "minute_source": "clock",
+      "stage": "LIVE",
+      "at": "2026-12-16T16:14:52+00:00",
+      "home": {
+        "xg": 0.27,
+        "shots": 1,
+        "sot": 0,
+        "corners": 2,
+        "fouls": 0,
+        "big": 0,
+        "box": 6,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 1,
+        "big": 0,
+        "box": 0,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 14,
+      "heat": 1.42,
+      "score": 6,
+      "trend": 1.42,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

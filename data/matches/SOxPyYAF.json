@@ -7,7 +7,7 @@
   "home": "Bayer Leverkusen",
   "away": "Eintracht Frankfurt",
   "espn": "ger.1",
-  "done": false,
+  "done": true,
   "snapshots": [
     {
       "minute": 11,

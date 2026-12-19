@@ -1,0 +1,19 @@
+{
+  "id": "fBvHwft3",
+  "label": "RB Leipzig vs Dortmund",
+  "league": "Bundesliga",
+  "league_name": "Bundesliga",
+  "kickoff": "2026-12-19T17:30:00+00:00",
+  "home": "RB Leipzig",
+  "away": "Dortmund",
+  "espn": "ger.1",
+  "done": true,
+  "snapshots": [],
+  "series": [],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

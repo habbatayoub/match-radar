@@ -1,0 +1,19 @@
+{
+  "id": "OK3mBwWi",
+  "label": "Liverpool vs Tottenham",
+  "league": "Premier League",
+  "league_name": "Premier League",
+  "kickoff": "2026-12-19T17:30:00+00:00",
+  "home": "Liverpool",
+  "away": "Tottenham",
+  "espn": "eng.1",
+  "done": true,
+  "snapshots": [],
+  "series": [],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "8OsUw85e",
+  "label": "AS Roma vs Juventus",
+  "league": "Serie A",
+  "league_name": "Serie A",
+  "kickoff": "2026-12-19T19:45:00+00:00",
+  "home": "AS Roma",
+  "away": "Juventus",
+  "espn": "ita.1",
+  "done": true,
+  "snapshots": [],
+  "series": [],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "61OFdvHb",
+  "label": "Brentford vs Newcastle",
+  "league": "Premier League",
+  "league_name": "Premier League",
+  "kickoff": "2026-12-19T12:30:00+00:00",
+  "home": "Brentford",
+  "away": "Newcastle",
+  "espn": "eng.1",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 11,
+      "minute_source": "espn",
+      "stage": "LIVE",
+      "at": "2026-12-19T12:40:54+00:00",
+      "home": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 0,
+        "big": 0,
+        "box": 0,
+        "goals": 1
+      },
+      "away": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 0,
+        "big": 0,
+        "box": 0,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 11,
+      "heat": 1.83,
+      "score": 8,
+      "trend": 1.83,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

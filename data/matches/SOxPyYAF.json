@@ -1,0 +1,54 @@
+{
+  "id": "SOxPyYAF",
+  "label": "Bayer Leverkusen vs Eintracht Frankfurt",
+  "league": "Bundesliga",
+  "league_name": "Bundesliga",
+  "kickoff": "2026-12-19T14:30:00+00:00",
+  "home": "Bayer Leverkusen",
+  "away": "Eintracht Frankfurt",
+  "espn": "ger.1",
+  "done": false,
+  "snapshots": [
+    {
+      "minute": 11,
+      "minute_source": "espn",
+      "stage": "LIVE",
+      "at": "2026-12-19T14:40:54+00:00",
+      "home": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 0,
+        "big": 0,
+        "box": 0,
+        "goals": 0
+      },
+      "away": {
+        "xg": 0.0,
+        "shots": 0,
+        "sot": 0,
+        "corners": 0,
+        "fouls": 0,
+        "big": 0,
+        "box": 0,
+        "goals": 0
+      }
+    }
+  ],
+  "series": [
+    {
+      "minute": 11,
+      "heat": 0.0,
+      "score": 0,
+      "trend": 0.0,
+      "state": "cold"
+    }
+  ],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

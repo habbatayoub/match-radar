@@ -1,0 +1,19 @@
+{
+  "id": "0bvMuUzq",
+  "label": "AC Milan vs Como",
+  "league": "Serie A",
+  "league_name": "Serie A",
+  "kickoff": "2026-12-19T17:00:00+00:00",
+  "home": "AC Milan",
+  "away": "Como",
+  "espn": "ita.1",
+  "done": true,
+  "snapshots": [],
+  "series": [],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}

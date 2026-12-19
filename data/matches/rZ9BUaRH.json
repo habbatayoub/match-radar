@@ -1,0 +1,19 @@
+{
+  "id": "rZ9BUaRH",
+  "label": "Osasuna vs Villarreal",
+  "league": "La Liga",
+  "league_name": "La Liga",
+  "kickoff": "2026-12-19T17:30:00+00:00",
+  "home": "Osasuna",
+  "away": "Villarreal",
+  "espn": "esp.1",
+  "done": true,
+  "snapshots": [],
+  "series": [],
+  "alerts": [],
+  "last_rank": 0,
+  "last_alert": {
+    "rank": 0,
+    "at": null
+  }
+}
